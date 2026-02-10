@@ -1,0 +1,19 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.sidebar {
+  width: 14.583vw;
+  background: #002c57;
+  color: white;
+  padding: 2.083vw;
+}
+
+.weather {
+  flex: 1;
+  background: #01376e;
+  color: white;
+  padding: 2.083vw;
+}

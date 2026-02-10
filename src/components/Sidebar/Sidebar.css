@@ -1,0 +1,30 @@
+.sidebar__title {
+  margin-bottom: 20px;
+}
+
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar__city {
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #334155;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sidebar__city.active {
+  background: #475569;
+}
+
+.sidebar__add-city {
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
