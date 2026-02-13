@@ -1,6 +1,6 @@
 .layout {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
   font-family: sans-serif;
 }
 
@@ -9,6 +9,7 @@
   background: #002c57;
   color: white;
   padding: 2.083vw;
+  overflow-y: auto;
 }
 
 .weather {
@@ -17,3 +18,18 @@
   color: white;
   padding: 2.083vw;
 }
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .weather {
+    width: 100%;
+  }
+}
+

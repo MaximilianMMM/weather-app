@@ -28,3 +28,31 @@
   color: white;
   cursor: pointer;
 }
+
+.sidebar__city {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar__delete {
+  background: transparent;
+  border: none;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sidebar__input-block {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sidebar__input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
