@@ -1,18 +1,64 @@
+.weather {
+  padding: 2rem;
+  border-radius: 12px;
+  color: white;
+  min-height: 300px;
+  transition: background 0.5s ease;
+}
+
 .weather__city {
-  font-size: 40px;
-  margin-bottom: 1.042vw;
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
 .weather__info {
-  font-size: 28px;
+  font-size: 1.5rem;
 }
 
 .weather__temp {
-  font-size: 64px;
+  font-size: 4rem;
   font-weight: bold;
 }
 
 .weather__desc {
-  margin-top: 0.521vw;
-  opacity: 0.7;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.weather-loading {
+  font-size: 1.5rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.weather-sunny {
+  background: linear-gradient(to top, #fcd34d, #f97316);
+}
+
+.weather-rainy {
+  background: linear-gradient(to top, #3b82f6, #1e40af);
+}
+
+.weather-cloudy {
+  background: linear-gradient(to top, #64748b, #334155);
+}
+
+.weather-snowy {
+  background: linear-gradient(to top, #e0f2fe, #93c5fd);
+}
+
+.weather-default {
+  background: linear-gradient(to top, #6b7280, #374151);
+}
+
+@media (max-width: 768px) {
+  .weather__city {
+    font-size: 1.5rem;
+  }
+  .weather__temp {
+    font-size: 3rem;
+  }
+  .weather__info {
+    font-size: 1.2rem;
+  }
 }
