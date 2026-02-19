@@ -1,0 +1,72 @@
+@use '../../styles/mixins' as *;
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  padding: 20px;
+  color: white;
+
+  @include gradient-bg($primary-gradient-start, $primary-gradient-end);
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+  }
+
+  &__input-block {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  &__input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+  }
+
+  &__add-city {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    @include smooth-transition;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+  }
+
+  &__city {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+
+    @include smooth-transition;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    &--active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &__delete {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+}
