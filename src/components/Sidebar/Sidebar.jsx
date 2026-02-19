@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Sidebar.css";
+import "./Sidebar.scss";
 
 export default function Sidebar({
   cities,
@@ -59,7 +59,9 @@ export default function Sidebar({
           <li
             key={city}
             className={`sidebar__city ${
-              selectedCity === city ? "active" : ""
+              selectedCity === city
+                ? "sidebar__city--active"
+                : ""
             }`}
             onClick={() => setSelectedCity(city)}
           >

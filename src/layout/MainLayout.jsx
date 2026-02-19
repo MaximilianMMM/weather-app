@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Sidebar from "../components/Sidebar/Sidebar";
 import Weather from "../components/Weather/Weather";
-import "./MainLayout.css";
+import "./MainLayout.scss";
 
 export default function MainLayout() {
   const [cities, setCities] = useState(() => {
@@ -11,14 +11,21 @@ export default function MainLayout() {
     return saved ? JSON.parse(saved) : ["Kyiv", "Lviv", "Chernivtsi"];
   });
 
-  const [selectedCity, setSelectedCity] = useState("Chernivtsi");
+  const [selectedCity, setSelectedCity] = useState(() => {
+    const saved = localStorage.getItem("selectedCity");
+    return saved || "Chernivtsi";
+  });
 
   useEffect(() => {
     localStorage.setItem("cities", JSON.stringify(cities));
   }, [cities]);
 
+  useEffect(() => {
+    localStorage.setItem("selectedCity", selectedCity);
+  }, [selectedCity]);
+
   return (
-    <div className="layout">
+    <div className="main-layout">
       <Sidebar
         cities={cities}
         selectedCity={selectedCity}
