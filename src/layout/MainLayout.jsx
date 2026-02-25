@@ -17,6 +17,30 @@ export default function MainLayout() {
   });
 
   useEffect(() => {
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+
+        try {
+          const res = await fetch(
+            `https://api.weatherapi.com/v1/current.json?key=${import.meta.env.VITE_WEATHER_API_KEY}&q=${latitude},${longitude}&aqi=no`
+          );
+
+          const data = await res.json();
+          setSelectedCity(data.location.name);
+        } catch {
+          console.error("Failed to get user location weather");
+        }
+      },
+      () => {
+        console.log("User denied geolocation");
+      }
+    );
+  }, []);
+
+  useEffect(() => {
     localStorage.setItem("cities", JSON.stringify(cities));
   }, [cities]);
 

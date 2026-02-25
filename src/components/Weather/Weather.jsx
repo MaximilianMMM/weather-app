@@ -17,8 +17,6 @@ export default function Weather({ selectedCity }) {
   useEffect(() => {
     if (!selectedCity) return;
 
-    let isMounted = true;
-
     const fetchWeather = async () => {
       setLoading(true);
       setError(null);
@@ -29,30 +27,21 @@ export default function Weather({ selectedCity }) {
         );
 
         if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
+          throw new Error("Failed to fetch weather");
         }
 
         const data = await res.json();
-        if (isMounted) {
-          setWeatherData(data);
-        }
-      } catch (err) {
-        console.error("Failed to fetch weather for", selectedCity, err);
-        if (isMounted) {
-          setWeatherData(null);
-          setError("Failed to fetch weather");
-        }
+        setWeatherData(data);
+      } catch {
+        setWeatherData(null);
+        setError("Failed to fetch weather");
       } finally {
-        if (isMounted) setLoading(false);
+        setLoading(false);
       }
     };
 
     fetchWeather();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedCity, API_KEY]);
+  }, [selectedCity]);
 
   if (loading) return <div className="weather-loading">Loading...</div>;
   if (error || !weatherData) return <div className="weather-error">{error}</div>;

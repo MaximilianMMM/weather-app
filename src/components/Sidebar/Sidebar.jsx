@@ -9,7 +9,7 @@ export default function Sidebar({
 }) {
   const [newCity, setNewCity] = useState("");
 
-  const handleAddCity = () => {
+  const handleAddCity = async () => {
     if (!newCity.trim()) return;
 
     if (cities.includes(newCity)) {
@@ -17,9 +17,21 @@ export default function Sidebar({
       return;
     }
 
-    setCities([...cities, newCity]);
-    setSelectedCity(newCity);
-    setNewCity("");
+    try {
+      const res = await fetch(
+        `https://api.weatherapi.com/v1/current.json?key=${import.meta.env.VITE_WEATHER_API_KEY}&q=${newCity}&aqi=no`
+      );
+
+      if (!res.ok) {
+        throw new Error("City not found");
+      }
+
+      setCities([...cities, newCity]);
+      setSelectedCity(newCity);
+      setNewCity("");
+    } catch{
+      alert("City doesn't exist in weather API");
+    }
   };
 
   const handleDeleteCity = (cityToDelete) => {
@@ -69,6 +81,7 @@ export default function Sidebar({
 
             <button
               className="sidebar__delete"
+              aria-label={`Delete ${city}`}
               onClick={(e) => {
                 e.stopPropagation();
                 handleDeleteCity(city);
