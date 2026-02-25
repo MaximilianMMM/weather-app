@@ -1,0 +1,43 @@
+$primary-gradient-start: #1e3c72;
+$primary-gradient-end: #2a5298;
+
+$sunny-gradient-start: #f6d365;
+$sunny-gradient-end: #fda085;
+
+$cloudy-gradient-start: #bdc3c7;
+$cloudy-gradient-end: #2c3e50;
+
+$rainy-gradient-start: #4b79a1;
+$rainy-gradient-end: #283e51;
+
+$text-light: #ffffff;
+$text-dark: #2c3e50;
+
+$card-radius: 16px;
+
+@mixin flex-center($direction: row) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: $direction;
+}
+
+@mixin gradient-bg($color1, $color2) {
+  background: linear-gradient(135deg, $color1, $color2);
+}
+
+@mixin weather-theme($color1, $color2) {
+  @include gradient-bg($color1, $color2);
+  color: $text-light;
+}
+
+@mixin card-style {
+  border-radius: $card-radius;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+@mixin smooth-transition {
+  transition: all 0.3s ease;
+}
